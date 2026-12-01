@@ -1,0 +1,5 @@
+[
+  { "id": 1, "city_id": 1, "name": "Central", "slug": "central", "created_at": "2026-01-01T00:00:00.000Z", "updated_at": "2026-01-01T00:00:00.000Z" },
+  { "id": 2, "city_id": 1, "name": "Garden Quarter", "slug": "garden-quarter", "created_at": "2026-01-01T00:00:00.000Z", "updated_at": "2026-01-01T00:00:00.000Z" },
+  { "id": 3, "city_id": 2, "name": "Riverside", "slug": "riverside", "created_at": "2026-01-01T00:00:00.000Z", "updated_at": "2026-01-01T00:00:00.000Z" }
+]

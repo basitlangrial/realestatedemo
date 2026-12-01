@@ -1,0 +1,84 @@
+/*
+ * Phase 0 design tokens. Logical properties only (AGENTS.md i18n rules):
+ * no left/right utilities anywhere. RTL is expressed by the dir attribute on
+ * <html> plus inline-start/inline-end and block-start/block-end here.
+ */
+:root {
+  --re-color-bg: #ffffff;
+  --re-color-fg: #16181d;
+  --re-color-muted: #5b6472;
+  --re-color-accent: #0f6f5c;
+  --re-color-surface: #f4f7f6;
+  --re-space-1: 0.25rem;
+  --re-space-2: 0.5rem;
+  --re-space-4: 1rem;
+  --re-space-8: 2rem;
+  --re-radius: 0.5rem;
+  --re-font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+html {
+  color-scheme: light;
+  font-family: var(--re-font);
+  background: var(--re-color-bg);
+  color: var(--re-color-fg);
+}
+
+body {
+  margin: 0;
+  text-align: start;
+}
+
+.re-container {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: var(--re-space-4);
+}
+
+.re-header {
+  display: flex;
+  align-items: center;
+  gap: var(--re-space-4);
+  padding-block: var(--re-space-4);
+  border-block-end: 1px solid var(--re-color-surface);
+}
+
+.re-brand {
+  font-weight: 700;
+  margin-inline-end: auto;
+}
+
+.re-nav {
+  display: flex;
+  gap: var(--re-space-4);
+  flex-wrap: wrap;
+}
+
+.re-nav a {
+  color: var(--re-color-muted);
+  text-decoration: none;
+}
+
+.re-hero {
+  padding-block: 4rem;
+}
+
+.re-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  margin-block: 0 var(--re-space-4);
+}
+
+.re-accent {
+  border-inline-start: 0.25rem solid var(--re-color-accent);
+  padding-inline-start: var(--re-space-4);
+}
+
+.re-badge {
+  display: inline-block;
+  padding: var(--re-space-1) var(--re-space-2);
+  border-radius: var(--re-radius);
+  background: var(--re-color-surface);
+  color: var(--re-color-accent);
+  font-size: 0.85rem;
+}

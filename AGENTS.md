@@ -53,7 +53,11 @@ log the conflict in DECISIONS.md.
 
 ## Commands (created in Phase 0; update this list in the same commit that changes them)
 - Install:          pnpm install
-- Dev:              cd cloudflare && wrangler dev        # :8787, local D1/R2
+- Verify:           pnpm verify          # lint + typecheck + unit + i18n-check
+- Lint:             pnpm lint
+- Typecheck:        pnpm typecheck
+- Build:            pnpm build
+- Dev:              cd cloudflare && pnpm dev            # :8787 via @cloudflare/vite-plugin (workerd, local D1/R2)
 - Unit tests:       cd cloudflare && npx vitest run
 - Seed:             node scripts/seed.mjs
 - Schema dump:      node scripts/schema-dump.mjs

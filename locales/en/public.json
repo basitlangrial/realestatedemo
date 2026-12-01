@@ -1,0 +1,10 @@
+{
+  "nav.properties": "Properties",
+  "nav.agents": "Agents",
+  "nav.about": "About",
+  "nav.contact": "Contact",
+  "home.badge": "Phase 0",
+  "home.title": "Find your next home",
+  "home.subtitle": "Browse homes for sale and rent from trusted local agents.",
+  "home.placeholderNote": "This is the server-rendered placeholder home for the foundations spike."
+}

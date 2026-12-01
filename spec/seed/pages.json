@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1,
+    "title": "About",
+    "slug": "about",
+    "body_markdown": "# About\n\nExample Estate Agency helps people find homes.",
+    "content_lang": "en",
+    "published": 1,
+    "published_at": "2026-01-01T00:00:00.000Z",
+    "created_at": "2026-01-01T00:00:00.000Z",
+    "updated_at": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "title": "Contact",
+    "slug": "contact",
+    "body_markdown": "# Contact\n\nReach us at hello@example.test.",
+    "content_lang": "en",
+    "published": 1,
+    "published_at": "2026-01-01T00:00:00.000Z",
+    "created_at": "2026-01-01T00:00:00.000Z",
+    "updated_at": "2026-01-01T00:00:00.000Z"
+  }
+]

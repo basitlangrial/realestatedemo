@@ -1,0 +1,5 @@
+{
+  "validation.required": "This field is required.",
+  "validation.invalidEmail": "Enter a valid email address.",
+  "validation.tooManyRequests": "Too many requests. Try again later."
+}

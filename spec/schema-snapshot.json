@@ -1,0 +1,806 @@
+{
+  "tables": [
+    {
+      "name": "agents",
+      "columns": [
+        {
+          "name": "bio",
+          "declaration": "TEXT NOT NULL DEFAULT ''"
+        },
+        {
+          "name": "content_lang",
+          "declaration": "TEXT NOT NULL DEFAULT 'EN'"
+        },
+        {
+          "name": "created_at",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "email",
+          "declaration": "TEXT"
+        },
+        {
+          "name": "id",
+          "declaration": "INTEGER PRIMARY KEY"
+        },
+        {
+          "name": "name",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "phone",
+          "declaration": "TEXT"
+        },
+        {
+          "name": "photo_path",
+          "declaration": "TEXT"
+        },
+        {
+          "name": "published",
+          "declaration": "INTEGER NOT NULL DEFAULT 0 CHECK (PUBLISHED IN (0, 1))"
+        },
+        {
+          "name": "slug",
+          "declaration": "TEXT NOT NULL UNIQUE"
+        },
+        {
+          "name": "updated_at",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "user_id",
+          "declaration": "INTEGER UNIQUE REFERENCES USERS(ID) ON DELETE SET NULL"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "amenities",
+      "columns": [
+        {
+          "name": "created_at",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "icon",
+          "declaration": "TEXT"
+        },
+        {
+          "name": "id",
+          "declaration": "INTEGER PRIMARY KEY"
+        },
+        {
+          "name": "name",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "slug",
+          "declaration": "TEXT NOT NULL UNIQUE"
+        },
+        {
+          "name": "updated_at",
+          "declaration": "TEXT NOT NULL"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "areas",
+      "columns": [
+        {
+          "name": "city_id",
+          "declaration": "INTEGER NOT NULL REFERENCES CITIES(ID) ON DELETE CASCADE"
+        },
+        {
+          "name": "created_at",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "id",
+          "declaration": "INTEGER PRIMARY KEY"
+        },
+        {
+          "name": "name",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "slug",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "UNIQUE",
+          "declaration": "(CITY_ID, SLUG)"
+        },
+        {
+          "name": "updated_at",
+          "declaration": "TEXT NOT NULL"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "cities",
+      "columns": [
+        {
+          "name": "country",
+          "declaration": "TEXT NOT NULL DEFAULT ''"
+        },
+        {
+          "name": "created_at",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "id",
+          "declaration": "INTEGER PRIMARY KEY"
+        },
+        {
+          "name": "name",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "slug",
+          "declaration": "TEXT NOT NULL UNIQUE"
+        },
+        {
+          "name": "updated_at",
+          "declaration": "TEXT NOT NULL"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "favorites",
+      "columns": [
+        {
+          "name": "created_at",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "PRIMARY",
+          "declaration": "KEY (USER_ID, PROPERTY_ID)"
+        },
+        {
+          "name": "property_id",
+          "declaration": "INTEGER NOT NULL REFERENCES PROPERTIES(ID) ON DELETE CASCADE"
+        },
+        {
+          "name": "user_id",
+          "declaration": "INTEGER NOT NULL REFERENCES USERS(ID) ON DELETE CASCADE"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "inquiries",
+      "columns": [
+        {
+          "name": "created_at",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "email",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "id",
+          "declaration": "INTEGER PRIMARY KEY"
+        },
+        {
+          "name": "locale",
+          "declaration": "TEXT NOT NULL DEFAULT 'EN'"
+        },
+        {
+          "name": "message",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "name",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "notes",
+          "declaration": "TEXT NOT NULL DEFAULT ''"
+        },
+        {
+          "name": "phone",
+          "declaration": "TEXT"
+        },
+        {
+          "name": "property_id",
+          "declaration": "INTEGER REFERENCES PROPERTIES(ID) ON DELETE SET NULL"
+        },
+        {
+          "name": "status",
+          "declaration": "TEXT NOT NULL DEFAULT 'NEW' CHECK (STATUS IN ('NEW', 'CONTACTED', 'CLOSED'))"
+        },
+        {
+          "name": "updated_at",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "user_id",
+          "declaration": "INTEGER REFERENCES USERS(ID) ON DELETE SET NULL"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "pages",
+      "columns": [
+        {
+          "name": "body_markdown",
+          "declaration": "TEXT NOT NULL DEFAULT ''"
+        },
+        {
+          "name": "content_lang",
+          "declaration": "TEXT NOT NULL DEFAULT 'EN'"
+        },
+        {
+          "name": "created_at",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "id",
+          "declaration": "INTEGER PRIMARY KEY"
+        },
+        {
+          "name": "published",
+          "declaration": "INTEGER NOT NULL DEFAULT 0 CHECK (PUBLISHED IN (0, 1))"
+        },
+        {
+          "name": "published_at",
+          "declaration": "TEXT"
+        },
+        {
+          "name": "slug",
+          "declaration": "TEXT NOT NULL UNIQUE"
+        },
+        {
+          "name": "title",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "updated_at",
+          "declaration": "TEXT NOT NULL"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "posts",
+      "columns": [
+        {
+          "name": "body_markdown",
+          "declaration": "TEXT NOT NULL DEFAULT ''"
+        },
+        {
+          "name": "content_lang",
+          "declaration": "TEXT NOT NULL DEFAULT 'EN'"
+        },
+        {
+          "name": "created_at",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "excerpt",
+          "declaration": "TEXT NOT NULL DEFAULT ''"
+        },
+        {
+          "name": "id",
+          "declaration": "INTEGER PRIMARY KEY"
+        },
+        {
+          "name": "published",
+          "declaration": "INTEGER NOT NULL DEFAULT 0 CHECK (PUBLISHED IN (0, 1))"
+        },
+        {
+          "name": "published_at",
+          "declaration": "TEXT"
+        },
+        {
+          "name": "slug",
+          "declaration": "TEXT NOT NULL UNIQUE"
+        },
+        {
+          "name": "title",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "updated_at",
+          "declaration": "TEXT NOT NULL"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "properties",
+      "columns": [
+        {
+          "name": "address",
+          "declaration": "TEXT"
+        },
+        {
+          "name": "agent_id",
+          "declaration": "INTEGER NOT NULL REFERENCES AGENTS(ID) ON DELETE RESTRICT"
+        },
+        {
+          "name": "area_id",
+          "declaration": "INTEGER REFERENCES AREAS(ID) ON DELETE SET NULL"
+        },
+        {
+          "name": "area_unit",
+          "declaration": "TEXT CHECK (AREA_UNIT IN ('SQFT', 'MARLA', 'KANAL', 'SQM'))"
+        },
+        {
+          "name": "area_value",
+          "declaration": "INTEGER"
+        },
+        {
+          "name": "bathrooms",
+          "declaration": "INTEGER"
+        },
+        {
+          "name": "bedrooms",
+          "declaration": "INTEGER"
+        },
+        {
+          "name": "city_id",
+          "declaration": "INTEGER NOT NULL REFERENCES CITIES(ID) ON DELETE RESTRICT"
+        },
+        {
+          "name": "content_lang",
+          "declaration": "TEXT NOT NULL DEFAULT 'EN'"
+        },
+        {
+          "name": "cover_image_id",
+          "declaration": "INTEGER"
+        },
+        {
+          "name": "created_at",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "description",
+          "declaration": "TEXT NOT NULL DEFAULT ''"
+        },
+        {
+          "name": "featured",
+          "declaration": "INTEGER NOT NULL DEFAULT 0 CHECK (FEATURED IN (0, 1))"
+        },
+        {
+          "name": "id",
+          "declaration": "INTEGER PRIMARY KEY"
+        },
+        {
+          "name": "latitude",
+          "declaration": "REAL"
+        },
+        {
+          "name": "longitude",
+          "declaration": "REAL"
+        },
+        {
+          "name": "price",
+          "declaration": "INTEGER NOT NULL CHECK (PRICE >= 0)"
+        },
+        {
+          "name": "published_at",
+          "declaration": "TEXT"
+        },
+        {
+          "name": "purpose",
+          "declaration": "TEXT NOT NULL CHECK (PURPOSE IN ('SALE', 'RENT'))"
+        },
+        {
+          "name": "slug",
+          "declaration": "TEXT NOT NULL UNIQUE"
+        },
+        {
+          "name": "status",
+          "declaration": "TEXT NOT NULL DEFAULT 'DRAFT' CHECK (STATUS IN ('DRAFT', 'PUBLISHED'))"
+        },
+        {
+          "name": "title",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "type_id",
+          "declaration": "INTEGER NOT NULL REFERENCES PROPERTY_TYPES(ID) ON DELETE RESTRICT"
+        },
+        {
+          "name": "updated_at",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "views_count",
+          "declaration": "INTEGER NOT NULL DEFAULT 0 CHECK (VIEWS_COUNT >= 0)"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "property_amenities",
+      "columns": [
+        {
+          "name": "amenity_id",
+          "declaration": "INTEGER NOT NULL REFERENCES AMENITIES(ID) ON DELETE CASCADE"
+        },
+        {
+          "name": "PRIMARY",
+          "declaration": "KEY (PROPERTY_ID, AMENITY_ID)"
+        },
+        {
+          "name": "property_id",
+          "declaration": "INTEGER NOT NULL REFERENCES PROPERTIES(ID) ON DELETE CASCADE"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "property_images",
+      "columns": [
+        {
+          "name": "alt",
+          "declaration": "TEXT NOT NULL DEFAULT ''"
+        },
+        {
+          "name": "created_at",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "id",
+          "declaration": "INTEGER PRIMARY KEY"
+        },
+        {
+          "name": "path",
+          "declaration": "TEXT NOT NULL UNIQUE"
+        },
+        {
+          "name": "property_id",
+          "declaration": "INTEGER NOT NULL REFERENCES PROPERTIES(ID) ON DELETE CASCADE"
+        },
+        {
+          "name": "sort_order",
+          "declaration": "INTEGER NOT NULL DEFAULT 0"
+        },
+        {
+          "name": "thumbnail_path",
+          "declaration": "TEXT NOT NULL"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "property_types",
+      "columns": [
+        {
+          "name": "created_at",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "id",
+          "declaration": "INTEGER PRIMARY KEY"
+        },
+        {
+          "name": "name",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "slug",
+          "declaration": "TEXT NOT NULL UNIQUE"
+        },
+        {
+          "name": "updated_at",
+          "declaration": "TEXT NOT NULL"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "rate_limits",
+      "columns": [
+        {
+          "name": "count",
+          "declaration": "INTEGER NOT NULL DEFAULT 0 CHECK (COUNT >= 0)"
+        },
+        {
+          "name": "created_at",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "id",
+          "declaration": "INTEGER PRIMARY KEY"
+        },
+        {
+          "name": "key",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "window_start",
+          "declaration": "TEXT NOT NULL"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "sessions",
+      "columns": [
+        {
+          "name": "created_at",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "csrf_token",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "expires_at",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "id",
+          "declaration": "TEXT PRIMARY KEY"
+        },
+        {
+          "name": "user_id",
+          "declaration": "INTEGER NOT NULL REFERENCES USERS(ID) ON DELETE CASCADE"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "settings",
+      "columns": [
+        {
+          "name": "\"ar\"",
+          "declaration": ""
+        },
+        {
+          "name": "\"bn\"",
+          "declaration": ""
+        },
+        {
+          "name": "\"es\"",
+          "declaration": ""
+        },
+        {
+          "name": "\"fr\"",
+          "declaration": ""
+        },
+        {
+          "name": "\"hi\"",
+          "declaration": ""
+        },
+        {
+          "name": "\"pt\"",
+          "declaration": ""
+        },
+        {
+          "name": "\"ru\"",
+          "declaration": ""
+        },
+        {
+          "name": "\"ur\"]'",
+          "declaration": ""
+        },
+        {
+          "name": "\"zh\"",
+          "declaration": ""
+        },
+        {
+          "name": "address",
+          "declaration": "TEXT"
+        },
+        {
+          "name": "agency_name",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "agency_timezone",
+          "declaration": "TEXT NOT NULL DEFAULT 'UTC'"
+        },
+        {
+          "name": "contact_email",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "contact_phone",
+          "declaration": "TEXT"
+        },
+        {
+          "name": "created_at",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "currency",
+          "declaration": "TEXT NOT NULL DEFAULT 'USD'"
+        },
+        {
+          "name": "default_area_unit",
+          "declaration": "TEXT NOT NULL DEFAULT 'SQFT' CHECK (DEFAULT_AREA_UNIT IN ('SQFT', 'MARLA', 'KANAL', 'SQM'))"
+        },
+        {
+          "name": "default_locale",
+          "declaration": "TEXT NOT NULL DEFAULT 'EN'"
+        },
+        {
+          "name": "enabled_locales",
+          "declaration": "TEXT NOT NULL DEFAULT '[\"EN\""
+        },
+        {
+          "name": "id",
+          "declaration": "INTEGER PRIMARY KEY CHECK (ID = 1)"
+        },
+        {
+          "name": "logo_path",
+          "declaration": "TEXT"
+        },
+        {
+          "name": "number_format",
+          "declaration": "TEXT NOT NULL DEFAULT 'AUTO' CHECK (NUMBER_FORMAT IN ('WESTERN', 'SOUTH_ASIAN', 'AUTO'))"
+        },
+        {
+          "name": "updated_at",
+          "declaration": "TEXT NOT NULL"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "users",
+      "columns": [
+        {
+          "name": "avatar_path",
+          "declaration": "TEXT"
+        },
+        {
+          "name": "created_at",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "email",
+          "declaration": "TEXT NOT NULL UNIQUE"
+        },
+        {
+          "name": "email_verified_at",
+          "declaration": "TEXT"
+        },
+        {
+          "name": "id",
+          "declaration": "INTEGER PRIMARY KEY"
+        },
+        {
+          "name": "locale",
+          "declaration": "TEXT NOT NULL DEFAULT 'EN'"
+        },
+        {
+          "name": "name",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "password_hash",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "phone",
+          "declaration": "TEXT"
+        },
+        {
+          "name": "role",
+          "declaration": "TEXT NOT NULL CHECK (ROLE IN ('ADMIN', 'AGENT', 'CUSTOMER'))"
+        },
+        {
+          "name": "updated_at",
+          "declaration": "TEXT NOT NULL"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "viewings",
+      "columns": [
+        {
+          "name": "created_at",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "desired_at",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "email",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "id",
+          "declaration": "INTEGER PRIMARY KEY"
+        },
+        {
+          "name": "name",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "notes",
+          "declaration": "TEXT NOT NULL DEFAULT ''"
+        },
+        {
+          "name": "phone",
+          "declaration": "TEXT"
+        },
+        {
+          "name": "property_id",
+          "declaration": "INTEGER NOT NULL REFERENCES PROPERTIES(ID) ON DELETE CASCADE"
+        },
+        {
+          "name": "status",
+          "declaration": "TEXT NOT NULL DEFAULT 'REQUESTED' CHECK (STATUS IN ('REQUESTED', 'CONFIRMED', 'CANCELLED'))"
+        },
+        {
+          "name": "updated_at",
+          "declaration": "TEXT NOT NULL"
+        },
+        {
+          "name": "user_id",
+          "declaration": "INTEGER REFERENCES USERS(ID) ON DELETE SET NULL"
+        }
+      ],
+      "constraints": []
+    }
+  ],
+  "indexes": [
+    {
+      "name": "idx_agents_published",
+      "table": "agents",
+      "columns": "PUBLISHED, ID DESC",
+      "unique": false
+    },
+    {
+      "name": "idx_areas_city",
+      "table": "areas",
+      "columns": "CITY_ID",
+      "unique": false
+    },
+    {
+      "name": "idx_inquiries_status",
+      "table": "inquiries",
+      "columns": "STATUS, ID DESC",
+      "unique": false
+    },
+    {
+      "name": "idx_properties_agent",
+      "table": "properties",
+      "columns": "AGENT_ID, ID DESC",
+      "unique": false
+    },
+    {
+      "name": "idx_properties_listing",
+      "table": "properties",
+      "columns": "PURPOSE, STATUS, PRICE, ID DESC",
+      "unique": false
+    },
+    {
+      "name": "idx_property_images_property",
+      "table": "property_images",
+      "columns": "PROPERTY_ID, SORT_ORDER, ID DESC",
+      "unique": false
+    },
+    {
+      "name": "idx_rate_limits_key",
+      "table": "rate_limits",
+      "columns": "KEY, WINDOW_START",
+      "unique": false
+    },
+    {
+      "name": "idx_sessions_user",
+      "table": "sessions",
+      "columns": "USER_ID",
+      "unique": false
+    },
+    {
+      "name": "idx_viewings_status",
+      "table": "viewings",
+      "columns": "STATUS, ID DESC",
+      "unique": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "realestate",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter cloudflare dev",
+    "build": "pnpm --filter cloudflare build",
+    "lint": "eslint .",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm --filter cloudflare test",
+    "i18n-check": "node scripts/i18n-check.mjs",
+    "seed": "node scripts/seed.mjs",
+    "schema-dump": "node scripts/schema-dump.mjs",
+    "conformance": "node scripts/conformance.mjs",
+    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm i18n-check"
+  },
+  "devDependencies": {
+    "eslint": "9.39.5",
+    "eslint-plugin-react": "7.37.5",
+    "globals": "17.14.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild", "workerd"]
+  }
+}

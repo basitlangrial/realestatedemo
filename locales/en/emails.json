@@ -1,0 +1,4 @@
+{
+  "emails.inquirySubject": "New inquiry about {{property}}",
+  "emails.inquiryGreeting": "Hello {{name}}"
+}

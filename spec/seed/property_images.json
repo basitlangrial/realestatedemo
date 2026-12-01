@@ -1,0 +1,4 @@
+[
+  { "id": 1, "property_id": 1, "path": "/images/properties/central-family-house/original.jpg", "thumbnail_path": "/images/properties/central-family-house/thumb.jpg", "alt": "Front of the central family house", "sort_order": 0, "created_at": "2026-01-01T00:00:00.000Z" },
+  { "id": 2, "property_id": 2, "path": "/images/properties/riverside-apartment/original.jpg", "thumbnail_path": "/images/properties/riverside-apartment/thumb.jpg", "alt": "Riverside apartment living room", "sort_order": 0, "created_at": "2026-01-01T00:00:00.000Z" }
+]
